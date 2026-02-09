@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Weather Now</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="frame">
+    <header class="topbar">
+      <div class="brand">
+        <span class="sun"></span>
+        <span>Weather Now</span>
+      </div>
+
+      <div class="units">
+        <button class="pill" id="unitsBtn" type="button" aria-label="Toggle Units">
+          Metric <span class="caret"></span>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>How’s the sky looking today?</h1>
+
+      <div class="searchRow">
+        <div class="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="white" stroke-opacity=".8" stroke-width="2"/>
+            <path d="M16.5 16.5 21 21" stroke="white" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <input id="q" type="text" placeholder="Search for a place..." />
+        </div>
+        <button class="btn" id="searchBtn" type="button">Search</button>
+      </div>
+
+      <p id="status" style="margin:10px 0 0; color:rgba(255,255,255,.7); font-size:12px;"></p>
+    </section>
+
+    <section class="content">
+      <div class="grid">
+        <!-- LEFT -->
+        <div class="panel left">
+          <div class="bigCard">
+            <div class="bigLeft">
+              <div class="place">
+                <div class="city" id="cityText">—</div>
+                <div class="date" id="dateText">—</div>
+              </div>
+            </div>
+
+            <div class="bigRight">
+              <div class="iconWrap" aria-hidden="true">
+                <div class="sunIcon" id="mainIcon"></div>
+              </div>
+              <div class="temp" id="tempText">—</div>
+            </div>
+          </div>
+
+          <div class="metrics">
+            <div class="mini">
+              <div class="miniLabel">Feels Like</div>
+              <div class="miniValue" id="feelsText">—</div>
+            </div>
+            <div class="mini">
+              <div class="miniLabel">Humidity</div>
+              <div class="miniValue" id="humText">—</div>
+            </div>
+            <div class="mini">
+              <div class="miniLabel">Wind</div>
+              <div class="miniValue" id="windText">—</div>
+            </div>
+            <div class="mini">
+              <div class="miniLabel">Precipitation</div>
+              <div class="miniValue" id="precipText">—</div>
+            </div>
+          </div>
+
+          <div class="daily">
+            <div class="dailyHead">Daily forecast</div>
+            <div class="dailyRow" id="dailyRow"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <aside class="panel right">
+          <div class="rightTop">
+            <div class="rightTitle">Hourly forecast</div>
+            <button class="pill small" id="tzPill" type="button">—</button>
+          </div>
+
+          <div class="hours" id="hoursList"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
